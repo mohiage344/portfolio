@@ -574,21 +574,30 @@
     }
 
     /* slider */
-    .modal-image { position: relative; overflow: hidden; }
+    .modal-image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--gray-100);
+    }
     .modal-slider-wrap {
       display: flex;
+      width: 100%;
       height: 100%;
       will-change: transform;
     }
     .modal-slide {
       min-width: 100%;
       height: 100%;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gray-100);
     }
     .modal-slide img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
     .slider-controls {
@@ -679,7 +688,7 @@
 
     @media (max-width: 768px) {
       .modal { grid-template-columns: 1fr; }
-      .modal-image { aspect-ratio: 16/9; }
+      .modal-image { aspect-ratio: 4/3; }
       .modal-body { padding: 28px 24px; }
     }
 
@@ -726,8 +735,8 @@
   <div class="profile-grid">
     <div>
       <h2 class="profile-name">Miyoshi<br>Kosuke</h2>
-      <p class="profile-name-ja">三好 康介</p>
-      <p class="profile-role">In-house / Web Designer / Frontend Engineer</p>
+      <p class="profile-name-ja">三好 晃介</p>
+      <p class="profile-role">In-house : Web Designer / Frontend Engineer</p>
       <p class="profile-bio">
         新卒にて学校法人大原学園に入社し、営業とWeb担当を兼任。<br>
         その後資格予備校の事業部に異動し、ECサイトの立ち上げに参画。<br>
@@ -805,7 +814,7 @@
         </div>
       </div>
       <div class="timeline-item">
-        <span class="timeline-year">2023.05 →</span>
+        <span class="timeline-year">2023.05</span>
         <div class="timeline-body">
           <div class="timeline-header">
             <div class="timeline-header-text">
@@ -817,6 +826,23 @@
           <div class="timeline-detail">
             <div class="timeline-detail-inner">
               運用チームのリーダーを経て、設計チームのリーダーを担当。WordPressのテーマ開発、デザイン、保守を一手に担当。また、技術的なレクチャーも担当。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2026.01 ～ NOW</span>
+        <div class="timeline-body">
+          <div class="timeline-header">
+            <div class="timeline-header-text">
+              <p class="timeline-company">デザイン室マネージャー</p>
+              <p class="timeline-desc">進行管理やクオリティチェック、チームの業務フローの整備、メンバー管理</p>
+            </div>
+            <button class="timeline-toggle" aria-label="詳細を開く"></button>
+          </div>
+          <div class="timeline-detail">
+            <div class="timeline-detail-inner">
+              運用チームのリーダーの業務内容に加え、進行管理やクオリティチェック、チームの業務フローの整備、採用活動、面接、メンバーのメンタル管理や目標管理を担当。
             </div>
           </div>
         </div>
@@ -834,7 +860,7 @@
       <p class="skill-col-title">Development</p>
       <ul class="skill-list" id="skillDev">
         <li>HTML</li>
-        <li>CSS (FLOCSS)</li>
+        <li>CSS (SCSS)</li>
         <li>JavaScript / jQuery</li>
         <li>PHP</li>
         <li>WordPress</li>
@@ -850,9 +876,9 @@
         <li>Adobe Illustrator</li>
         <li>Adobe XD</li>
         <li>Figma</li>
-        <li>ChatGPT (GPTs)</li>
-        <li>Gemini</li>
-        <li>Claude</li>
+        <li>ChatGPT / CODEX</li>
+        <li>Gemini / AntiGravity</li>
+        <li>Claude / Claude code</li>
       </ul>
     </div>
     <div class="philosophy-box">
@@ -926,7 +952,7 @@
       </div>
     </div>
     <div class="work-card"
-      data-images="assets/works/page07.png"
+      data-images="assets/works/page07.png|assets/works/mvv_02.png|assets/works/mvv03.png"
       data-num="AGAROOT WORKS — 03"
       data-title="VISION OF THE DESIGN TEAM"
       data-tags="ディレクション,MVV策定"
@@ -945,7 +971,7 @@
       </div>
     </div>
     <div class="work-card"
-      data-images="assets/works/page08.png|assets/works/sites/shikaku.png|assets/works/sites/shikaku_school.png"
+      data-images="assets/works/08-1.png|assets/works/08-2.png|assets/works/08-3.png|assets/works/08-4.png"
       data-urls="資格ルート::https://agaroot.co.jp/shikaku/|M&Aルート::https://agaroot.co.jp/ma-root/|資格試験予備校::https://agaroot.co.jp/shikaku-school/|医師・医療::https://agaroot.co.jp/medical/"
       data-num="AGAROOT WORKS — 04"
       data-title="ポータルメディアの開発"
