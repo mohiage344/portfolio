@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>344 | MIYOSHI KOSUKE PORTFOLIO</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.topology.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --white: #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #aaaaaa;
+      --gray-700: #444444;
+      --green: #609000;
+      --green-dark: #4a6e00;
+      --green-muted: #609000aa;
+      --font-en: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-en);
+      background: var(--white);
+      color: var(--black);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 48px;
+      mix-blend-mode: difference;
+    }
+    .nav-logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--green); }
+
+    /* ─── HERO ─── */
+    #hero {
+      height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 80px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-content { position: relative; z-index: 3; }
+    .hero-scroll  { z-index: 3; }
+    .hero-num {
+      font-size: clamp(100px, 20vw, 240px);
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: var(--black);
+      display: block;
+    }
+    .hero-sub {
+      font-size: 12px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gray-700);
+      margin-top: 16px;
+    }
+    #heroWaves {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 48px;
+      right: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 60px;
+      background: var(--green);
+      transform-origin: top;
+    }
+
+    /* ─── SECTION BASE ─── */
+    section { padding: 120px 64px; }
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 48px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--green);
+    }
+    .section-title {
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      margin-bottom: 64px;
+    }
+
+    /* ─── PROFILE ─── */
+    #profile { background: var(--white); }
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .profile-name {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .profile-name-ja {
+      font-size: 14px;
+      color: var(--gray-400);
+      margin-bottom: 24px;
+      letter-spacing: 0.1em;
+    }
+    .profile-role {
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-700);
+      border-top: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--gray-200);
+      padding: 12px 0;
+      margin-bottom: 32px;
+    }
+    .profile-bio {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--gray-700);
+    }
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--gray-200);
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .timeline-item:first-child { border-top: 1px solid var(--gray-200); }
+    .timeline-year {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--green);
+      padding-top: 2px;
+    }
+    .timeline-body { width: 100%; }
+    .timeline-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .timeline-header-text { flex: 1; }
+    .timeline-company {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .timeline-desc {
+      font-size: 12px;
+      color: var(--gray-700);
+      line-height: 1.6;
+    }
+    .timeline-toggle {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: none;
+      border: 1px solid var(--green-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .timeline-header:hover .timeline-toggle { border-color: var(--green); background: var(--green); }
+    .timeline-header:hover .timeline-toggle::before,
+    .timeline-header:hover .timeline-toggle::after { background: var(--white); }
+    .timeline-item.is-open .timeline-toggle { background: var(--green); border-color: var(--green); }
+    .timeline-item.is-open .timeline-toggle::before,
+    .timeline-item.is-open .timeline-toggle::after { background: var(--white); }
+    .timeline-toggle::before,
+    .timeline-toggle::after {
+      content: '';
+      position: absolute;
+      background: var(--green);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .timeline-toggle::before { width: 10px; height: 1px; }
+    .timeline-toggle::after  { width: 1px; height: 10px; }
+    .timeline-item.is-open .timeline-toggle::after { transform: rotate(90deg); opacity: 0; }
+    .timeline-detail {
+      overflow: hidden;
+      height: 0;
+    }
+    .timeline-detail-inner {
+      padding: 12px 0 16px;
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--gray-700);
+      border-top: 1px solid var(--gray-200);
+    }
+
+    /* ─── SKILL ─── */
+    #skill {
+      background: var(--black);
+      color: var(--white);
+    }
+    #skill .section-label { color: var(--green); }
+    #skill .section-label::before { background: var(--green); }
+    #skill .section-title { color: var(--white); }
+    .skill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .skill-col-title {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 24px;
+    }
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .skill-list li {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .skill-list li::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      background: var(--green);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .philosophy-box {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--green);
+      padding-top: 48px;
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+    .philosophy-item {
+      border-left: 2px solid var(--green);
+      padding-left: 20px;
+    }
+    .philosophy-heading {
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      margin-bottom: 20px;
+      color: var(--green);
+    }
+    .philosophy-body {
+      font-size: 13px;
+      line-height: 2;
+      color: #888;
+    }
+    @media (max-width: 768px) {
+      .philosophy-box { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    /* ─── WORKS ─── */
+    #works { background: var(--gray-100); }
+    .works-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 64px;
+    }
+    .works-company {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 48px;
+      margin-top: 80px;
+    }
+    .works-company:first-child { margin-top: 0; }
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: 2px;
+    }
+    .work-card {
+      background: var(--white);
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(32px);
+    }
+    .work-card:hover .work-thumb img {
+      transform: scale(1.04);
+    }
+    .work-thumb {
+      overflow: hidden;
+      aspect-ratio: 16/10;
+    }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      display: block;
+    }
+    .work-info {
+      padding: 24px 28px 28px;
+    }
+    .work-num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .work-title {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-700);
+      border-radius: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .work-card:hover .tag { border-color: var(--green-muted); color: var(--green); }
+    .work-desc {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--gray-700);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--black);
+      color: var(--white);
+      padding: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .footer-logo {
+      font-size: 60px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .footer-info {
+      text-align: right;
+    }
+    .footer-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .footer-role {
+      font-size: 11px;
+      color: #555;
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── CLIP ANIM ─── */
+    .reveal {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .reveal.in { clip-path: inset(0 0% 0 0); }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .modal-overlay.is-open {
+      pointer-events: all;
+    }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal {
+      position: relative;
+      z-index: 1;
+      background: var(--white);
+      width: 100%;
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      transform: translateY(32px);
+    }
+    .modal-image {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      grid-row: 1;
+    }
+    .modal-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-body {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .modal-num {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--green);
+      margin-bottom: 10px;
+    }
+    .modal-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .modal-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .modal-desc {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--gray-700);
+      flex: 1;
+    }
+    .modal-section-title {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 8px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-section-title:first-of-type { margin-top: 0; }
+    .modal-section-title::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 1px;
+      background: var(--green);
+    }
+    .modal-purpose {
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--gray-700);
+    }
+    .modal-results {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .modal-results li {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--gray-700);
+      display: flex;
+      gap: 8px;
+    }
+    .modal-results li::before {
+      content: '—';
+      color: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* slider */
+    .modal-image { position: relative; overflow: hidden; }
+    .modal-slider-wrap {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+    }
+    .modal-slide {
+      min-width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .modal-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .slider-controls {
+      position: absolute;
+      bottom: 10px;
+      left: 0; right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .slider-controls[hidden] { display: none; }
+    .slider-btn {
+      width: 28px;
+      height: 28px;
+      background: rgba(0,0,0,0.55);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .slider-btn:hover { background: var(--green); }
+    .slider-dots { display: flex; gap: 6px; }
+    .slider-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .slider-dot.is-active { background: #fff; transform: scale(1.3); }
+
+    /* multi URL links */
+    .modal-links { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--green);
+      text-decoration: none;
+      border-bottom: 1px solid var(--green);
+      padding-bottom: 2px;
+      align-self: flex-start;
+      transition: opacity 0.2s;
+    }
+    .modal-link:hover { opacity: 0.7; }
+    .modal-links-label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--gray-400);
+      margin-bottom: 2px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      background: var(--green);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: var(--green-dark); }
+    .modal-close::before,
+    .modal-close::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 1.5px;
+      background: var(--white);
+    }
+    .modal-close::before { transform: rotate(45deg); }
+    .modal-close::after  { transform: rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      .modal { grid-template-columns: 1fr; }
+      .modal-image { aspect-ratio: 16/9; }
+      .modal-body { padding: 28px 24px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 80px 24px; }
+      nav { padding: 16px 24px; }
+      #hero { padding: 60px 24px; }
+      .hero-scroll { right: 24px; }
+      .profile-grid, .skill-grid { grid-template-columns: 1fr; gap: 48px; }
+      .works-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 32px; align-items: flex-start; }
+      .footer-info { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">344</a>
+  <ul class="nav-links">
+    <li><a href="#profile">Profile</a></li>
+    <li><a href="#skill">Skill</a></li>
+    <li><a href="#works">Works</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="heroWaves"></canvas>
+  <div class="hero-content">
+    <span class="hero-num" id="heroNum">344</span>
+    <p class="hero-sub">Miyoshi Kosuke Portfolio</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line" id="scrollLine"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+  <p class="section-label">01 — Profile</p>
+  <div class="profile-grid">
+    <div>
+      <h2 class="profile-name">Miyoshi<br>Kosuke</h2>
+      <p class="profile-name-ja">三好 康介</p>
+      <p class="profile-role">In-house / Web Designer / Frontend Engineer</p>
+      <p class="profile-bio">
+        新卒にて学校法人大原学園に入社し、営業とWeb担当を兼任。<br>
+        その後資格予備校の事業部に異動し、ECサイトの立ち上げに参画。<br>
+        アガルート株式会社ジョイン後は、メインサービスのサイト運営およびメディアの立ち上げなどに参画。<br>
+        また、リーダーとして案件の整理・調整や、メンバーの育成にも従事しております。
+      </p>
+    </div>
+    <div class="timeline" id="timeline">
+      <div class="timeline-item">
+        <span class="timeline-year">2011.04</span>
+        <div class="timeline-body">
+          <div class="timeline-header">
+            <div class="timeline-header-text">
+              <p class="timeline-company">学校法人大原学園 入社</p>
+              <p class="timeline-desc">専門学校事業のWeb担当・入学相談業務を兼任</p>
+            </div>
+            <button class="timeline-toggle" aria-label="詳細を開く"></button>
+          </div>
+          <div class="timeline-detail">
+            <div class="timeline-detail-inner">
+              2011年入社後、専門学校事業のWeb担当・入学相談室口での相談業務を兼任。2015年には入学者8割を収め、全体TOP3の成績を叩き出す。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2016.04</span>
+        <div class="timeline-body">
+          <div class="timeline-header">
+            <div class="timeline-header-text">
+              <p class="timeline-company">資格の大原 Web担当</p>
+              <p class="timeline-desc">オフィシャルサイトの運用立て直し</p>
+            </div>
+            <button class="timeline-toggle" aria-label="詳細を開く"></button>
+          </div>
+          <div class="timeline-detail">
+            <div class="timeline-detail-inner">
+              資格取得予備校事業部へ異動。オフィシャルサイトの運用立て直しに着手。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2020.04</span>
+        <div class="timeline-body">
+          <div class="timeline-header">
+            <div class="timeline-header-text">
+              <p class="timeline-company">資格の大原 ECサイト立ち上げ</p>
+              <p class="timeline-desc">社内調整・開発を経てECサイトを構築</p>
+            </div>
+            <button class="timeline-toggle" aria-label="詳細を開く"></button>
+          </div>
+          <div class="timeline-detail">
+            <div class="timeline-detail-inner">
+              すべての運用を見直すため、1年以上の社内調整・開発期間を経てECサイトの立ち上げを行う。また、社内の業務フローを再構築。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2023.02</span>
+        <div class="timeline-body">
+          <div class="timeline-header">
+            <div class="timeline-header-text">
+              <p class="timeline-company">株式会社アガルートにジョイン</p>
+              <p class="timeline-desc">インハウスWebデザイン・フロントエンド開発</p>
+            </div>
+            <button class="timeline-toggle" aria-label="詳細を開く"></button>
+          </div>
+          <div class="timeline-detail">
+            <div class="timeline-detail-inner">
+              本格的にCMSの設計を行ってみたい、より技術を高められる場所を探し、現職のアガルートにジョイン。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <span class="timeline-year">2023.05 →</span>
+        <div class="timeline-body">
+          <div class="timeline-header">
+            <div class="timeline-header-text">
+              <p class="timeline-company">開発チームのリーダー</p>
+              <p class="timeline-desc">設計・育成・技術レクチャーを担当</p>
+            </div>
+            <button class="timeline-toggle" aria-label="詳細を開く"></button>
+          </div>
+          <div class="timeline-detail">
+            <div class="timeline-detail-inner">
+              運用チームのリーダーを経て、設計チームのリーダーを担当。WordPressのテーマ開発、デザイン、保守を一手に担当。また、技術的なレクチャーも担当。
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILL -->
+<section id="skill">
+  <p class="section-label">02 — Skill</p>
+  <h2 class="section-title">What I Do</h2>
+  <div class="skill-grid">
+    <div>
+      <p class="skill-col-title">Development</p>
+      <ul class="skill-list" id="skillDev">
+        <li>HTML</li>
+        <li>CSS (FLOCSS)</li>
+        <li>JavaScript / jQuery</li>
+        <li>PHP</li>
+        <li>WordPress</li>
+        <li>Google Analytics</li>
+        <li>Google Tag Manager</li>
+        <li>Looker Studio</li>
+      </ul>
+    </div>
+    <div>
+      <p class="skill-col-title">Design & AI Tools</p>
+      <ul class="skill-list" id="skillDesign">
+        <li>Adobe Photoshop</li>
+        <li>Adobe Illustrator</li>
+        <li>Adobe XD</li>
+        <li>Figma</li>
+        <li>ChatGPT (GPTs)</li>
+        <li>Gemini</li>
+        <li>Claude</li>
+      </ul>
+    </div>
+    <div class="philosophy-box">
+      <div class="philosophy-item">
+        <h3 class="philosophy-heading">努力に勝る、天才はいない</h3>
+        <p class="philosophy-body">
+          わたしがインハウスで働くうえで大事にするのは、常にアップデートを行っていくことです。<br>
+          外部でバリバリ働くエンジニア、デザイナーさんと同じように、外注した時と同じクオリティで内部提供する。<br>
+          そのために、努力は惜しみません。
+        </p>
+      </div>
+      <div class="philosophy-item">
+        <h3 class="philosophy-heading">新しい技術は、誰にでも優しいわけじゃない。</h3>
+        <p class="philosophy-body">
+          社内で運用する、自分ではない誰かが修正する。<br>
+          そのすべてが円滑に進むためには、先進的な技術を使うのではなく、その人たちに合わせた技術を選定することを優先します。<br>
+          私自身がいなくても明日から問題なく運用することができるメディア作りにこだわりを持ちます。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section id="works">
+  <p class="section-label">03 — Works</p>
+  <h2 class="section-title">Selected<br>Projects</h2>
+
+  <p class="works-company">Agaroot Inc.</p>
+  <div class="works-grid">
+    <div class="work-card"
+      data-images="assets/works/page05.png"
+      data-urls="https://agaroot.co.jp/"
+      data-num="AGAROOT WORKS — 01"
+      data-title="アガルートアカデミー&#10;サイト保守・運用"
+      data-tags="HTML,CSS,JavaScript,PHP,WordPress,ディレクション"
+      data-purpose="アガルートアカデミーの公式サイトにおいて、日々の保守・運用業務に加え、各種機能の改善やページの改修、新規ページの開発などを担当。受講生にとって分かりやすく、かつビジネス成果にもつながるサイト作りを意識して、スピードと品質の両立を心がけた。"
+      data-results="新規ページ・LPの開発や保守から運用フローの変更などを担当|開発側と運用側の視点を両立させ、納期と品質のバランスを取りながら対応|タグ管理や計測において、マーケターと連携しながら改善提案|Webの経験が浅いメンバーへの教育・育成を行い、運用できるレベルへの引き上げ|WordPressのカスタマイズ・プラグイン管理／プラグイン開発">
+      <div class="work-thumb">
+        <img src="assets/works/page05.png" alt="アガルートアカデミー サイト保守・運用" loading="lazy">
+      </div>
+      <div class="work-info">
+        <p class="work-num">AGAROOT WORKS — 01</p>
+        <h3 class="work-title">アガルートアカデミー<br>サイト保守・運用</h3>
+        <div class="work-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">PHP</span><span class="tag">WordPress</span><span class="tag">ディレクション</span>
+        </div>
+        <p class="work-desc">アガルートアカデミーの公式サイト運営・保守。新規LPの開発やページフローの改善などを担当。</p>
+      </div>
+    </div>
+    <div class="work-card"
+      data-images="assets/works/page06.png"
+      data-urls="https://agaroot.co.jp/houjin-kenshu/"
+      data-num="AGAROOT WORKS — 02"
+      data-title="アガルート&#10;法人研修・社員研修ポータルサイト"
+      data-tags="HTML,CSS,JavaScript,PHP,WordPress,リニューアル"
+      data-purpose="入社時にシングルページのみだった本サイトをWordPressでリニューアル。導入の声や研修メニューなどのコンテンツを作成し、資料DLによる潜在顧客獲得も強化。インタビューとコンテンツ拡張を随時行い、年間数千万の売り上げに寄与した。"
+      data-results="リニューアル時のデザイン／デザインルールの作成|コーディング・WordPressのテーマ開発|コーディングガイドラインの作成|運用チームへの操作レクチャー|生成AIによる運用ヘルプセンターの導入">
+      <div class="work-thumb">
+        <img src="assets/works/page06.png" alt="法人研修・社員研修ポータルサイト" loading="lazy">
+      </div>
+      <div class="work-info">
+        <p class="work-num">AGAROOT WORKS — 02</p>
+        <h3 class="work-title">アガルート<br>法人研修・社員研修ポータルサイト</h3>
+        <div class="work-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">PHP</span><span class="tag">WordPress</span><span class="tag">リニューアル</span>
+        </div>
+        <p class="work-desc">法人向け研修サービスのポータルサイトをゼロから設計・構築。リニューアル対応とコンテンツ整備を担当。</p>
+      </div>
+    </div>
+    <div class="work-card"
+      data-images="assets/works/page07.png"
+      data-num="AGAROOT WORKS — 03"
+      data-title="VISION OF THE DESIGN TEAM"
+      data-tags="ディレクション,MVV策定"
+      data-purpose="DTP・グラフィック・Web・未経験など多様なメンバーが在籍する中で、思考やアウトプットのばらつきが顕在化していた。ブランド価値やUI/UXの統一感を高めるため、チームのMVV策定プロジェクトをリーダーとして主導した。"
+      data-results="キックオフワークショップを開催し、ビジョン・ミッション・バリューをブレインストーミング|ドラフトのレビューミーティングを経てブラッシュアップし、正式なMVVとして可視化・導入|月次定例・1on1でのMVV振り返りと、新メンバーオンボーディング時の導入セッションを実施|デザインのトーン&マナーがチーム内で共有され、UI品質のばらつきが20%以上改善|新メンバーの「チーム文化に馴染めた」回答率が80%→95%に向上|レビュー・方針決定の場でMVVが共通言語となり、調整時間を月平均25%短縮">
+      <div class="work-thumb">
+        <img src="assets/works/page07.png" alt="VISION OF THE DESIGN TEAM" loading="lazy">
+      </div>
+      <div class="work-info">
+        <p class="work-num">AGAROOT WORKS — 03</p>
+        <h3 class="work-title">VISION OF THE<br>DESIGN TEAM</h3>
+        <div class="work-tags">
+          <span class="tag">ディレクション</span><span class="tag">MVV策定</span>
+        </div>
+        <p class="work-desc">デザイン室のビジョン・ミッション・バリューを策定。チームの方向性を定め、ブランド資産の基盤を構築。</p>
+      </div>
+    </div>
+    <div class="work-card"
+      data-images="assets/works/page08.png|assets/works/sites/shikaku.png|assets/works/sites/shikaku_school.png"
+      data-urls="資格ルート::https://agaroot.co.jp/shikaku/|M&Aルート::https://agaroot.co.jp/ma-root/|資格試験予備校::https://agaroot.co.jp/shikaku-school/|医師・医療::https://agaroot.co.jp/medical/"
+      data-num="AGAROOT WORKS — 04"
+      data-title="ポータルメディアの開発"
+      data-tags="HTML,CSS,JavaScript,PHP,WordPress,生成AI活用"
+      data-purpose="社内外の情報発信基盤としてのポータルサイトを、一人で企画から実装・運用まで一貫して担当。少数精鋭体制における高品質・短納期の開発運用と、SEO成果に貢献する構造的なマークアップ設計を主軸に進めた。"
+      data-results="要件定義・画面設計・UIデザイン・実装・テスト・公開・運用までをワンストップで担当|ページ構成や導線設計を含むサイト構造全体を設計し、柔軟に拡張可能な構造を構築|セマンティックHTMLと構造化データの最適化でSEO対応を実現|情報の視認性・可読性・更新しやすさを両立したレイアウト設計|WordPressテンプレートの設計と編集効率の最適化を実施">
+      <div class="work-thumb">
+        <img src="assets/works/page08.png" alt="ポータルメディアの開発" loading="lazy">
+      </div>
+      <div class="work-info">
+        <p class="work-num">AGAROOT WORKS — 04</p>
+        <h3 class="work-title">ポータルメディアの開発</h3>
+        <div class="work-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">PHP</span><span class="tag">WordPress</span>
+        </div>
+        <p class="work-desc">社外向けポータルメディアを新規開発。SEOを意識した構造化マークアップと設計を担当。</p>
+      </div>
+    </div>
+    <div class="work-card"
+      data-images="assets/works/page09.png"
+      data-urls="https://www.agaroot.jp/about/academy/"
+      data-num="AGAROOT WORKS — 05"
+      data-title="20万人キャンペーンページ作成"
+      data-tags="HTML,CSS,GSAP,PHP,WordPress,生成AI活用"
+      data-purpose="会員20万人突破を記念したキャンペーンページを制作。自社を紹介するコンテンツをゼロベースで再構築し、CMの世界観と連動したアニメーションでブランディングおよび認知強化を行った。"
+      data-results="デザイナー作成画像の分解からアニメーション提案・実装までを担当|コーディング期間が2日しかない状況を先読みし、先行でアニメーションのモックを作成して合意を取りスピード開発を実現|生成AIを活用し、初めてのGSAPでもスムーズに開発。ただ書いてもらうのではなく自身の知識として習得しながら実装">
+      <div class="work-thumb">
+        <img src="assets/works/page09.png" alt="20万人キャンペーンページ" loading="lazy">
+      </div>
+      <div class="work-info">
+        <p class="work-num">AGAROOT WORKS — 05</p>
+        <h3 class="work-title">20万人キャンペーンページ作成</h3>
+        <div class="work-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GSAP</span>
+          <span class="tag">PHP</span><span class="tag">WordPress</span>
+        </div>
+        <p class="work-desc">会員数20万人突破を記念したキャンペーンページ。GSAPを用いたアニメーションで訴求力を高めた。</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="works-company">O-hara</p>
+  <div class="works-grid">
+    <div class="work-card"
+      data-images="assets/works/page10.png"
+      data-urls="https://www.o-hara.jp"
+      data-num="O-HARA WORKS — 01"
+      data-title="ECサイト立ち上げ / 運用"
+      data-tags="HTML,CSS,JavaScript,運用管理,サイトリニューアル"
+      data-purpose="32講座の商品を展開する資格スクールのECサイトを刷新。インターフェースの統一性が低くスマホ対応も不完全、購入サイトが別ドメインだった状態から抜本的なリニューアルを実施した。"
+      data-results="運用担当およびフロントエンドエンジニアとして参画|各講座担当が独自に更新できるようCMSの仕様を策定し、要件定義から運用フローまで設計|独自のスクレイピングプログラムでDB移行処理を自動化し、数百万円のコストカットを実現|運用開始後は各担当者・別事業部との折衝を担当|公開直後のコロナ禍においてオンライン購入導線を整備し、売り上げ維持に貢献">
+      <div class="work-thumb">
+        <img src="assets/works/page10.png" alt="ECサイト立ち上げ・運用" loading="lazy">
+      </div>
+      <div class="work-info">
+        <p class="work-num">O-HARA WORKS — 01</p>
+        <h3 class="work-title">ECサイト立ち上げ / 運用</h3>
+        <div class="work-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">運用管理</span><span class="tag">サイトリニューアル</span>
+        </div>
+        <p class="work-desc">ECサイトをゼロから立ち上げ、継続的な運用・管理を担当。フロントエンドとCMS管理全般を行った。</p>
+      </div>
+    </div>
+    <div class="work-card"
+      data-images="assets/works/page11.png"
+      data-urls="https://www.o-hara.ac.jp/arad/"
+      data-num="O-HARA WORKS — 02"
+      data-title="大原大学院大学リニューアル"
+      data-tags="HTML,CSS,JavaScript,運用管理,ディレクター"
+      data-purpose="十数年リニューアルされていなかった大学院大学サイトについて、説明会への集客強化・現役生への情報発信改善・入学者数増加を目的としてフルリニューアルを実施した。"
+      data-results="開発・デザインを外部業者に委託し、ディレクターとしてプロジェクトを発足・主導|大学院事務局が運用するためリテラシー調査から運用フローを策定|仕様策定・業者との折衝・双方のスケジュール管理などディレクター業務を全般担当|公開後はSEO施策も奏功し、説明会応募数が目標比150%を達成|早期に入学枠が埋まることとなり、次期入学枠の確保に貢献">
+      <div class="work-thumb">
+        <img src="assets/works/page11.png" alt="大原大学院大学リニューアル" loading="lazy">
+      </div>
+      <div class="work-info">
+        <p class="work-num">O-HARA WORKS — 02</p>
+        <h3 class="work-title">大原大学院大学リニューアル</h3>
+        <div class="work-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+          <span class="tag">運用管理</span><span class="tag">ディレクター</span>
+        </div>
+        <p class="work-desc">大原大学院大学サイトのフルリニューアル。外部デザイナーを招集し、ディレクターとしてプロジェクトを主導。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" aria-modal="true" role="dialog">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal" id="modalBox">
+    <button class="modal-close" id="modalClose" aria-label="閉じる"></button>
+    <div class="modal-image">
+      <div class="modal-slider-wrap" id="modalSliderWrap"></div>
+      <div class="slider-controls" id="sliderControls" hidden>
+        <button class="slider-btn" id="sliderPrev">&#8249;</button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="sliderNext">&#8250;</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div>
+        <p class="modal-num" id="modalNum"></p>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <div class="modal-tags" id="modalTags"></div>
+        <p class="modal-section-title">目的</p>
+        <p class="modal-purpose" id="modalPurpose"></p>
+        <p class="modal-section-title">役割・成果</p>
+        <ul class="modal-results" id="modalResults"></ul>
+        <div class="modal-links" id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">344</div>
+  <div class="footer-info">
+    <p class="footer-name">Miyoshi Kosuke</p>
+    <p class="footer-role">In-house / Web Designer / Frontend Engineer</p>
+  </div>
+</footer>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ─── HERO WAVE CANVAS ───
+  (function () {
+    const canvas = document.getElementById('heroWaves');
+    const ctx    = canvas.getContext('2d');
+    const hero   = document.getElementById('hero');
+    const GREEN  = [96, 144, 0];
+    const WHITE  = [255, 255, 255];
+
+    let W, H, raf;
+    let time = 0;
+    let mouse = { x: 0.5, y: 0.5 };   // normalized 0–1
+    let targetMouse = { x: 0.5, y: 0.5 };
+
+    // 各ラインのパラメータ
+    const LINES = Array.from({ length: 22 }, (_, i) => ({
+      yNorm:     i / 21,                              // 画面縦位置 (0–1)
+      amp:       28 + Math.random() * 72,             // 振幅 px
+      freq:      0.0022 + Math.random() * 0.0028,    // 空間周波数
+      speed:     (0.25 + Math.random() * 0.45) * (Math.random() < 0.5 ? 1 : -1),
+      phase:     Math.random() * Math.PI * 2,
+      opacity:   0.08 + Math.random() * 0.32,
+      lineWidth: 0.6 + Math.random() * 1.8,
+      // グラデーション方向：白→緑 または 緑→白
+      flip:      Math.random() < 0.5,
+    }));
+
+    function resize() {
+      W = canvas.width  = hero.offsetWidth;
+      H = canvas.height = hero.offsetHeight;
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function colorMix(c1, c2, t) {
+      return `rgba(${Math.round(lerp(c1[0], c2[0], t))},${Math.round(lerp(c1[1], c2[1], t))},${Math.round(lerp(c1[2], c2[2], t))},`;
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      // マウスを慣性でなめらかに追従
+      mouse.x = lerp(mouse.x, targetMouse.x, 0.045);
+      mouse.y = lerp(mouse.y, targetMouse.y, 0.045);
+
+      const mxOffset = (mouse.x - 0.5) * 160;  // 最大 ±80px
+      const myOffset = (mouse.y - 0.5) * 60;
+
+      LINES.forEach(ln => {
+        const baseY = ln.yNorm * H + myOffset * (0.5 - Math.abs(ln.yNorm - 0.5));
+
+        // 左→右グラデーション (白 → green or green → 白)
+        const grad = ctx.createLinearGradient(0, 0, W, 0);
+        const A = ln.flip ? WHITE : GREEN;
+        const B = ln.flip ? GREEN : WHITE;
+        grad.addColorStop(0,    colorMix(A, B, 0)   + '0)');
+        grad.addColorStop(0.15, colorMix(A, B, 0)   + `${ln.opacity})`);
+        grad.addColorStop(0.5,  colorMix(A, B, 0.5) + `${ln.opacity})`);
+        grad.addColorStop(0.85, colorMix(A, B, 1)   + `${ln.opacity})`);
+        grad.addColorStop(1,    colorMix(A, B, 1)   + '0)');
+
+        ctx.beginPath();
+        ctx.strokeStyle = grad;
+        ctx.lineWidth   = ln.lineWidth;
+        ctx.lineCap     = 'round';
+
+        const step = 6;
+        for (let x = 0; x <= W; x += step) {
+          // マウスX で位相をずらして"押し曲げる"感
+          const phasePush = (mxOffset / W) * Math.PI * 1.2 * (x / W);
+          const y = baseY +
+            Math.sin(x * ln.freq + time * ln.speed + ln.phase + phasePush) * ln.amp +
+            Math.sin(x * ln.freq * 1.7 + time * ln.speed * 0.6 + ln.phase) * (ln.amp * 0.3);
+
+          x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      time += 0.016;
+      raf = requestAnimationFrame(draw);
+    }
+
+    // マウス追従
+    hero.addEventListener('mousemove', e => {
+      const r = hero.getBoundingClientRect();
+      targetMouse.x = (e.clientX - r.left) / r.width;
+      targetMouse.y = (e.clientY - r.top)  / r.height;
+    });
+    hero.addEventListener('mouseleave', () => {
+      targetMouse = { x: 0.5, y: 0.5 };
+    });
+
+    // タッチ対応
+    hero.addEventListener('touchmove', e => {
+      const r = hero.getBoundingClientRect();
+      targetMouse.x = (e.touches[0].clientX - r.left) / r.width;
+      targetMouse.y = (e.touches[0].clientY - r.top)  / r.height;
+    }, { passive: true });
+
+    window.addEventListener('resize', () => { resize(); });
+    resize();
+    draw();
+  })();
+
+  // Vanta topology background on hero
+  VANTA.TOPOLOGY({
+    el: "#hero",
+    mouseControls: true,
+    touchControls: true,
+    gyroControls: false,
+    minHeight: 200.00,
+    minWidth: 200.00,
+    scale: 1.00,
+    scaleMobile: 1.00,
+    color: 0xaaaaaa,
+    backgroundColor: 0xf0f0f0
+  });
+
+  // Hero number count-up
+  gsap.from("#heroNum", {
+    textContent: 0,
+    duration: 1.6,
+    ease: "power2.out",
+    snap: { textContent: 1 },
+    delay: 0.3,
+    onUpdate: function() {
+      this.targets()[0].textContent = Math.round(this.targets()[0].textContent);
+    }
+  });
+
+  // Scroll indicator line
+  gsap.to("#scrollLine", {
+    scaleY: 0,
+    transformOrigin: "top",
+    repeat: -1,
+    duration: 1.4,
+    ease: "power2.inOut",
+    yoyo: false,
+    delay: 1
+  });
+
+  // Nav blend on scroll
+  const navEl = document.querySelector("nav");
+  ScrollTrigger.create({
+    trigger: "#skill",
+    start: "top 80px",
+    end: "bottom 80px",
+    onEnter: () => navEl.style.mixBlendMode = "normal",
+    onLeave: () => navEl.style.mixBlendMode = "difference",
+    onEnterBack: () => navEl.style.mixBlendMode = "normal",
+    onLeaveBack: () => navEl.style.mixBlendMode = "difference",
+  });
+
+  // Profile section title
+  gsap.from("#profile .section-title", {
+    scrollTrigger: { trigger: "#profile", start: "top 70%" },
+    y: 60, opacity: 0, duration: 1, ease: "power3.out"
+  });
+
+  // Timeline items — scroll-in
+  document.querySelectorAll(".timeline-item").forEach((el, i) => {
+    gsap.to(el, {
+      scrollTrigger: { trigger: el, start: "top 85%" },
+      opacity: 1, x: 0, duration: 0.6, delay: i * 0.08, ease: "power2.out"
+    });
+  });
+
+  // Timeline accordion
+  document.querySelectorAll(".timeline-header").forEach(header => {
+    header.addEventListener("click", () => {
+      const item   = header.closest(".timeline-item");
+      const detail = item.querySelector(".timeline-detail");
+      const inner  = item.querySelector(".timeline-detail-inner");
+      const isOpen = item.classList.contains("is-open");
+
+      if (isOpen) {
+        item.classList.remove("is-open");
+        gsap.to(detail, { height: 0, duration: 0.35, ease: "power2.inOut" });
+      } else {
+        item.classList.add("is-open");
+        // 一時的に auto にして正確な高さを計測してから戻す
+        gsap.set(detail, { height: "auto" });
+        const fullH = detail.offsetHeight;
+        gsap.fromTo(detail, { height: 0 }, { height: fullH, duration: 0.4, ease: "power2.out" });
+      }
+    });
+  });
+
+  // Skill items
+  document.querySelectorAll(".skill-list li").forEach((el, i) => {
+    gsap.to(el, {
+      scrollTrigger: { trigger: "#skill", start: "top 60%" },
+      opacity: 1, y: 0, duration: 0.5, delay: i * 0.06, ease: "power2.out"
+    });
+  });
+
+  // Philosophy text
+  gsap.from(".philosophy-heading", {
+    scrollTrigger: { trigger: ".philosophy-box", start: "top 75%" },
+    y: 40, opacity: 0, duration: 0.9, ease: "power3.out"
+  });
+
+  // Works cards
+  document.querySelectorAll(".work-card").forEach((el, i) => {
+    gsap.to(el, {
+      scrollTrigger: { trigger: el, start: "top 85%" },
+      opacity: 1, y: 0, duration: 0.7, delay: (i % 2) * 0.12, ease: "power2.out"
+    });
+  });
+
+  // Section titles in works
+  gsap.from("#works .section-title", {
+    scrollTrigger: { trigger: "#works", start: "top 70%" },
+    y: 60, opacity: 0, duration: 1, ease: "power3.out"
+  });
+
+  // ─── MODAL ───
+  const overlay      = document.getElementById("modal");
+  const modalBox     = document.getElementById("modalBox");
+  const backdrop     = document.getElementById("modalBackdrop");
+  const closeBtn     = document.getElementById("modalClose");
+  const modalNum     = document.getElementById("modalNum");
+  const modalTitle   = document.getElementById("modalTitle");
+  const modalTags    = document.getElementById("modalTags");
+  const modalPurpose = document.getElementById("modalPurpose");
+  const modalResults = document.getElementById("modalResults");
+  const modalLinks   = document.getElementById("modalLinks");
+  const sliderWrap   = document.getElementById("modalSliderWrap");
+  const sliderCtrl   = document.getElementById("sliderControls");
+  const sliderDots   = document.getElementById("sliderDots");
+  const sliderPrev   = document.getElementById("sliderPrev");
+  const sliderNext   = document.getElementById("sliderNext");
+
+  const SVG_ARROW = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  let slideIndex = 0;
+  let slideCount = 0;
+
+  function goToSlide(idx) {
+    slideIndex = (idx + slideCount) % slideCount;
+    gsap.to(sliderWrap, { x: -slideIndex * 100 + "%", duration: 0.4, ease: "power2.inOut" });
+    sliderDots.querySelectorAll(".slider-dot").forEach((d, i) => {
+      d.classList.toggle("is-active", i === slideIndex);
+    });
+  }
+
+  function buildSlider(images) {
+    slideCount = images.length;
+    slideIndex = 0;
+    sliderWrap.innerHTML = images.map(src =>
+      `<div class="modal-slide"><img src="${src}" alt="" loading="lazy"></div>`
+    ).join("");
+    gsap.set(sliderWrap, { x: 0 });
+
+    if (slideCount > 1) {
+      sliderDots.innerHTML = images.map((_, i) =>
+        `<span class="slider-dot${i === 0 ? " is-active" : ""}" data-idx="${i}"></span>`
+      ).join("");
+      sliderDots.querySelectorAll(".slider-dot").forEach(dot => {
+        dot.addEventListener("click", () => goToSlide(+dot.dataset.idx));
+      });
+      sliderCtrl.removeAttribute("hidden");
+    } else {
+      sliderDots.innerHTML = "";
+      sliderCtrl.setAttribute("hidden", "");
+    }
+  }
+
+  function buildLinks(urlsStr) {
+    if (!urlsStr) { modalLinks.innerHTML = ""; return; }
+    const entries = urlsStr.split("|").filter(Boolean);
+    const isMulti = entries.some(e => e.includes("::"));
+
+    if (isMulti) {
+      modalLinks.innerHTML =
+        `<p class="modal-links-label">実際のページを確認する</p>` +
+        entries.map(e => {
+          const sep   = e.indexOf("::");
+          const label = sep >= 0 ? e.slice(0, sep) : e;
+          const href  = sep >= 0 ? e.slice(sep + 2) : e;
+          return `<a class="modal-link" href="${href}" target="_blank" rel="noopener noreferrer">${label} ${SVG_ARROW}</a>`;
+        }).join("");
+    } else {
+      modalLinks.innerHTML =
+        `<a class="modal-link" href="${entries[0]}" target="_blank" rel="noopener noreferrer">実際のページを確認する ${SVG_ARROW}</a>`;
+    }
+  }
+
+  const openTl = gsap.timeline({ paused: true })
+    .to(overlay,  { opacity: 1, duration: 0.3, ease: "power2.out" })
+    .to(modalBox, { y: 0,       duration: 0.45, ease: "power3.out" }, "<0.05");
+
+  function openModal(card) {
+    buildSlider((card.dataset.images || "").split("|").filter(Boolean));
+    buildLinks(card.dataset.urls || "");
+
+    modalNum.textContent        = card.dataset.num;
+    modalTitle.textContent      = card.dataset.title.replace(/\\n/g, "\n");
+    modalTitle.style.whiteSpace = "pre-line";
+    modalTags.innerHTML         = (card.dataset.tags || "").split(",").map(t => `<span class="tag">${t}</span>`).join("");
+    modalPurpose.textContent    = card.dataset.purpose || "";
+    modalResults.innerHTML      = (card.dataset.results || "").split("|").filter(Boolean).map(r => `<li>${r}</li>`).join("");
+
+    overlay.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    openTl.restart();
+  }
+
+  function closeModal() {
+    openTl.reverse().then(() => {
+      overlay.classList.remove("is-open");
+      document.body.style.overflow = "";
+    });
+  }
+
+  sliderPrev.addEventListener("click", e => { e.stopPropagation(); goToSlide(slideIndex - 1); });
+  sliderNext.addEventListener("click", e => { e.stopPropagation(); goToSlide(slideIndex + 1); });
+
+  document.querySelectorAll(".work-card").forEach(card => {
+    card.addEventListener("click", () => openModal(card));
+  });
+  closeBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", closeModal);
+  document.addEventListener("keydown", e => {
+    if (!overlay.classList.contains("is-open")) return;
+    if (e.key === "Escape")      closeModal();
+    if (e.key === "ArrowLeft")   goToSlide(slideIndex - 1);
+    if (e.key === "ArrowRight")  goToSlide(slideIndex + 1);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# 作業用の高解像度プレビュー画像（容量が大きいので除外）
+assets/works/hires_*.png
+assets/works/x3_*.png
+assets/works/x4_*.png
+page*_preview.png
+*.pdf
+*.code-workspace
